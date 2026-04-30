@@ -2,7 +2,7 @@
 
 ## Sobre o Projeto
 
-**CineDash** é um dashboard de curadoria e descoberta de filmes para curadores de cinema, construído com React 18 + TypeScript + Vite. Consome a API pública do TMDB para listar, buscar e filtrar filmes, e permite ao curador manter uma lista pessoal de watchlist.
+**CineDash** é um dashboard de curadoria e descoberta de filmes para curadores de cinema, construído com React 19 + TypeScript + Vite. Consome a API pública do TMDB para listar, buscar e filtrar filmes, e permite ao curador manter uma lista pessoal de watchlist. A interface é totalmente responsiva, adaptando-se a dispositivos móveis, tablets e desktops.
 
 ---
 
@@ -11,6 +11,7 @@
 - Node.js >= 18
 - Bun >= 1.0 (gerenciador de pacotes e runtime)
 
+- Obs.: Optei pelo bun por ter mais afinidade e, por ele demostrar ser um gerenciador de pacote completo e mais ágil que os demais (Yarn/Npm).
 ---
 
 ## Configuração
@@ -93,12 +94,14 @@ bun run test:ui
 
 | Feature | Descrição |
 |---------|-----------|
-| Login | Validação com Zod (e-mail + senha 6+ chars), sessão persistida |
+| Login | Validação com Zod (e-mail + senha 6+ chars), sessão persistida no localStorage |
+| Rotas protegidas | Guard automático via `beforeLoad` — redireciona para login se não autenticado |
 | Dashboard | Filmes trending com busca + debounce (300ms) + paginação |
 | Filtros | Gênero, Ano de lançamento, Nota mínima |
-| Watchlist | Lista pessoal persistida, tabela ordenável (TanStack Table) |
+| Watchlist | Lista pessoal persistida, visualização em tabela ordenável ou grid de cards |
 | Detalhes | Sinopse, elenco, trailer YouTube, botão add/remove watchlist |
 | Tema | Dark/Light mode persistido via Zustand |
+| Feedback visual | Toasts de sucesso/erro em todas as ações, badge contador na navbar |
 
 ---
 

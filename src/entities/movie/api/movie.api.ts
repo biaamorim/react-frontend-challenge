@@ -17,13 +17,6 @@ export async function fetchTrending(page = 1): Promise<PaginatedResponse<Movie>>
   return data
 }
 
-export async function fetchPopular(page = 1): Promise<PaginatedResponse<Movie>> {
-  const { data } = await tmdb.get<PaginatedResponse<Movie>>('/movie/popular', {
-    params: { page },
-  })
-  return data
-}
-
 export async function searchMovies(filters: MovieFilters): Promise<PaginatedResponse<Movie>> {
   const { query, genreId, year, minRating, page = 1 } = filters
 

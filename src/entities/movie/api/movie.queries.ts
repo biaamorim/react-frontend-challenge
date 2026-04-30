@@ -1,7 +1,6 @@
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import {
   fetchTrending,
-  fetchPopular,
   searchMovies,
   fetchMovieDetail,
   fetchMovieCredits,
@@ -13,7 +12,6 @@ import {
 export const movieKeys = {
   all: ['movies'] as const,
   trending: (page: number) => ['movies', 'trending', page] as const,
-  popular: (page: number) => ['movies', 'popular', page] as const,
   search: (filters: MovieFilters) => ['movies', 'search', filters] as const,
   detail: (id: number) => ['movies', 'detail', id] as const,
   credits: (id: number) => ['movies', 'credits', id] as const,
@@ -25,15 +23,6 @@ export function useTrending(page = 1) {
   return useQuery({
     queryKey: movieKeys.trending(page),
     queryFn: () => fetchTrending(page),
-    placeholderData: keepPreviousData,
-    staleTime: 5 * 60 * 1000,
-  })
-}
-
-export function usePopular(page = 1) {
-  return useQuery({
-    queryKey: movieKeys.popular(page),
-    queryFn: () => fetchPopular(page),
     placeholderData: keepPreviousData,
     staleTime: 5 * 60 * 1000,
   })

@@ -55,7 +55,7 @@ export function FilterPanel({ filters, onChange }: FilterPanelProps) {
         value={filters.year ? String(filters.year) : 'all'}
         onValueChange={(v) => onChange({ ...filters, year: v !== 'all' ? Number(v) : undefined })}
       >
-        <SelectTrigger className="w-32">
+        <SelectTrigger className="w-40">
           <SelectValue placeholder="Ano" />
         </SelectTrigger>
         <SelectContent>
@@ -81,7 +81,7 @@ export function FilterPanel({ filters, onChange }: FilterPanelProps) {
           <SelectItem value="all">Qualquer nota</SelectItem>
           {RATINGS.map((r) => (
             <SelectItem key={r} value={String(r)}>
-              ⭐ {r}+
+              {r}+
             </SelectItem>
           ))}
         </SelectContent>
